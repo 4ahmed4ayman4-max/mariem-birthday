@@ -1,11 +1,11 @@
-# Mariem's Birthday Site
+# Menna's Birthday Site
 
 ## How to open it
 Double-click `index.html` — it runs straight in any browser, no server needed.
 
-## Swapping in real photos of Mariem
+## Swapping in real photos of Menna
 The `images/` folder currently has 3 fun engineer/cat stickers (from your upload) used as
-placeholder decorations. To swap in real photos of Mariem:
+placeholder decorations. To swap in real photos of Menna:
 
 1. Drop her photos into the `images/` folder (square-ish crops work best for stickers).
 2. In `index.html`, find the `<img src="images/...">` tags (there are 7, spread across
