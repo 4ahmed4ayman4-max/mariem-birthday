@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>Happy Birthday, Mariem! 🎂</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Quicksand:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Persistent painterly sky background, lives behind every screen -->
+<div class="sky" aria-hidden="true">
+  <div class="swirl swirl-a"></div>
+  <div class="swirl swirl-b"></div>
+  <div class="swirl swirl-c"></div>
+  <div class="moon"></div>
+  <canvas id="stars"></canvas>
+  <canvas id="confetti-canvas"></canvas>
+  <svg class="cypress" viewBox="0 0 200 500" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+    <path d="M100 500 C 90 420, 130 400, 95 350 C 140 340, 85 300, 130 270 C 90 260, 145 220, 100 190 C 135 185, 90 150, 115 120 C 100 60, 100 30, 100 0 C 100 30, 100 60, 85 120 C 110 150, 65 185, 100 190 C 55 220, 110 260, 70 270 C 115 300, 60 340, 105 350 C 70 400, 110 420, 100 500 Z" />
+  </svg>
+</div>
+
+<div class="overlay-scrim" aria-hidden="true"></div>
+
+<!-- Progress indicator -->
+<div class="progress" id="progress">
+  <span class="progress-text"><span id="progress-current">1</span> / 4</span>
+  <div class="progress-dots">
+    <span class="dot active" data-dot="1"></span>
+    <span class="dot" data-dot="2"></span>
+    <span class="dot" data-dot="3"></span>
+    <span class="dot" data-dot="4"></span>
+  </div>
+</div>
+
+<!-- Music toggle -->
+<button class="music-btn" id="musicBtn" aria-label="Toggle music">🔈</button>
+
+<main class="stage" id="stage">
+
+  <!-- SCREEN 1 -->
+  <section class="screen active" id="screen-1" data-screen="1">
+    <div class="sticker sticker-corner-tl float-slow">
+      <img src="images/sticker-cat-hardhat.jpg" alt="cute engineer cat sticker">
+    </div>
+    <div class="sticker sticker-corner-br float-slow-rev">
+      <img src="images/sticker-cat-latte.jpg" alt="cute cat with latte sticker">
+    </div>
+
+    <div class="card glass fade-in-up">
+      <p class="eyebrow">a little something for</p>
+      <h1 class="title">Happy Birthday,<br>Mariem! <span class="emoji">🎂</span></h1>
+      <p class="body-text">
+        I hope you have the best birthday, the happiest life, and all the success
+        you deserve. Wishing you a future full of amazing memories, great
+        achievements, and everything you dream of. Keep being the amazing
+        person you are — and, of course, the best engineer ever!
+        <span class="emoji">👩‍💻🎓</span>
+      </p>
+      <p class="body-text emphasis-handwritten">20 already?! That went way too fast. 😭😂</p>
+      <button class="next-btn" data-next="2">Next <span class="arrow">→</span></button>
+    </div>
+  </section>
+
+  <!-- SCREEN 2 -->
+  <section class="screen" id="screen-2" data-screen="2">
+    <div class="sticker sticker-side-left float-slow">
+      <img src="images/sticker-engineer-girl.jpg" alt="engineer sticker">
+    </div>
+    <div class="sticker sticker-corner-tr float-slow-rev">
+      <img src="images/sticker-cat-hardhat.jpg" alt="cute engineer cat sticker">
+    </div>
+
+    <div class="card glass">
+      <p class="type-line" data-line="0">Okay… I know this is kind of a weird thing to make for you 😂</p>
+      <p class="type-line" data-line="1">But honestly, I'm really happy that I got to know someone like you.</p>
+      <p class="type-line" data-line="2">You're genuinely one of my best friends, and I'm really grateful for all the memories, conversations, laughs, and random moments we've shared.</p>
+      <p class="type-line" data-line="3">You're also one of the best sisters anyone could ask for, and I'm really lucky to have you as a friend.</p>
+      <p class="type-line emphasis-handwritten" data-line="4">Even though you're officially 20 now… you're still the same old Mariem 😂</p>
+      <p class="type-line" data-line="5">I hope this year brings you success, happiness, amazing opportunities, and a lot of reasons to smile.</p>
+      <p class="type-line" data-line="6">And please keep being the amazing person you are.</p>
+      <button class="next-btn reveal-after" data-next="3">Next <span class="arrow">→</span></button>
+    </div>
+  </section>
+
+  <!-- SCREEN 3 -->
+  <section class="screen" id="screen-3" data-screen="3">
+    <div class="sticker sticker-corner-tl small float-slow">
+      <img src="images/sticker-cat-latte.jpg" alt="cute cat sticker">
+    </div>
+    <div class="sticker sticker-corner-br small float-slow-rev">
+      <img src="images/sticker-engineer-girl.jpg" alt="engineer sticker">
+    </div>
+
+    <div class="gift-wrap">
+      <div class="gift" id="gift">
+        <div class="gift-lid"></div>
+        <div class="gift-box"></div>
+        <div class="gift-ribbon-v"></div>
+        <div class="gift-ribbon-h"></div>
+        <div class="gift-bow"></div>
+      </div>
+      <p class="gift-caption" id="giftCaption">Press to open <span class="emoji">🎁</span></p>
+    </div>
+  </section>
+
+  <!-- SCREEN 4 -->
+  <section class="screen" id="screen-4" data-screen="4">
+    <div class="sticker sticker-corner-tl float-slow">
+      <img src="images/sticker-cat-hardhat.jpg" alt="cute engineer cat sticker">
+    </div>
+    <div class="sticker sticker-corner-tr float-slow-rev">
+      <img src="images/sticker-cat-latte.jpg" alt="cute cat sticker">
+    </div>
+    <div class="sticker sticker-corner-br small float-slow">
+      <img src="images/sticker-engineer-girl.jpg" alt="engineer sticker">
+    </div>
+
+    <div class="cake-wrap">
+      <div class="cake">
+        <div class="candle c1"><span class="flame"></span><span class="digit">2</span></div>
+        <div class="candle c2"><span class="flame"></span><span class="digit">0</span></div>
+        <div class="cake-top"></div>
+        <div class="cake-drip"></div>
+        <div class="cake-tier tier-2">
+          <div class="sprinkle s1"></div><div class="sprinkle s2"></div><div class="sprinkle s3"></div>
+          <div class="sprinkle s4"></div><div class="sprinkle s5"></div>
+        </div>
+        <div class="cake-tier tier-1">
+          <div class="sprinkle s6"></div><div class="sprinkle s7"></div><div class="sprinkle s8"></div>
+        </div>
+        <div class="cake-plate"></div>
+      </div>
+    </div>
+
+    <div class="card glass fade-in-up-delayed">
+      <h2 class="title small">Happy 20th Birthday, Mariem! <span class="emoji">🎂🎉</span></h2>
+      <p class="body-text">Here's to 20 years of being awesome — and to many more amazing years ahead!</p>
+      <p class="body-text">Keep being you, keep chasing your dreams, and become the amazing engineer you're meant to be. <span class="emoji">👩‍💻✨</span></p>
+      <p class="body-text emphasis-handwritten">Happy Birthday again, Mariem! 🎉</p>
+    </div>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
